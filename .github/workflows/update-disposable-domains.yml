@@ -22,7 +22,8 @@ jobs:
           # Guard against a broken download replacing the list.
           test "$(wc -l < data/disposable-email-domains.txt.new)" -gt 1000
           mv data/disposable-email-domains.txt.new data/disposable-email-domains.txt
-          echo "COUNT=$(wc -l < data/disposable-email-domains.txt | tr -d ' ')" >> "$GITHUB_ENV"
+          # With thousands separators, as in "now 10,412 domains"; it becomes the changelog entry.
+          echo "COUNT=$(python3 -I -c 'import sys; print(f"{int(sys.argv[1]):,}")' "$(wc -l < data/disposable-email-domains.txt)")" >> "$GITHUB_ENV"
 
       # PRs opened with the workflow token don't trigger CI, so test the new list here.
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
@@ -36,13 +37,15 @@ jobs:
       - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
         with:
           branch: chore/update-disposable-domains
-          commit-message: 'chore(data): update disposable domain list'
-          title: 'chore(data): update disposable domain list'
+          # chore(data) makes a patch release (release-please-config.json); the title becomes the changelog
+          # entry "Updated: disposable domain list, now … domains".
+          commit-message: 'chore(data): disposable domain list, now ${{ env.COUNT }} domains'
+          title: 'chore(data): disposable domain list, now ${{ env.COUNT }} domains'
           body: |
             Monthly update from [disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains) (CC0), now ${{ env.COUNT }} domains.
 
             Unit tests passed with the new list in the workflow run. CI does not start for PRs opened by a workflow, so merge with your admin bypass.
 
-            Ships with the next release.
+            Merging it releases a patch version: release-please opens the release pull request.
           labels: blacklist
           delete-branch: true
