@@ -15,6 +15,7 @@
         { "type": "fix", "section": "Fixed" },
         { "type": "perf", "section": "Improved" },
         { "type": "revert", "section": "Reverted" },
+        { "type": "chore", "scope": "data", "section": "Updated" },
         { "type": "docs", "section": "Documentation", "hidden": true },
         { "type": "chore", "section": "Maintenance", "hidden": true },
         { "type": "ci", "section": "Maintenance", "hidden": true },
