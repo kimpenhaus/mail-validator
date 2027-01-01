@@ -4,7 +4,7 @@ Tags: anti-spam, comments, email validation, disposable email, registration
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.8.1
+Stable tag: 0.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,9 @@ Turn on *Use your own blocklist* in the settings and add one regular expression 
 3. A registration with a disposable email address is refused.
 
 == Changelog ==
+
+= 0.8.2 =
+* Updated: disposable domain list, now 12,730 domains (#48)
 
 = 0.8.1 =
 * Updated: disposable domain list, now 10,520 domains (#37)

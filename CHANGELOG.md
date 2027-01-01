@@ -2,6 +2,13 @@
 
 All notable changes to Mail Validator (formerly WP-Mail-Validator). The plugin page on WordPress.org shows the same entries in `readme.txt`.
 
+## [0.8.2](https://github.com/kimpenhaus/mail-validator/compare/0.8.1...0.8.2) (2027-01-01)
+
+
+### Updated
+
+* **data:** disposable domain list, now 12,730 domains ([#48](https://github.com/kimpenhaus/mail-validator/issues/48)) ([820abc3](https://github.com/kimpenhaus/mail-validator/commit/820abc3ea034c36e56bcef0a1d9a95438a08798b))
+
 ## [0.8.1](https://github.com/kimpenhaus/mail-validator/compare/0.8.0...0.8.1) (2026-12-10)
 
 
